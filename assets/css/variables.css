@@ -1,0 +1,10 @@
+/* Colores de marca (tomados del logo, el PDF de habitaciones y las fotos) */
+
+:root {
+  --color-negro-carbon: #1A1A1A;
+  --color-dorado: #C49A52;
+  --color-beige: #EDE6DA;
+  --color-crema: #F4EFE7;
+  --color-madera: #A0764A;
+  --color-cafe-oscuro: #2E2620;
+}

@@ -173,11 +173,8 @@ window.JD = window.JD || {};
       map.addEventListener('click', function (e) {
         var pin = e.target.closest('.map__pin');
         if (!pin) return;
+        /* Solo cambia la tarjeta de abajo: la página no se mueve */
         select(pin.getAttribute('data-ref'));
-        if (window.matchMedia('(max-width: 999px)').matches) {
-          var r = panel.getBoundingClientRect();
-          if (r.top > window.innerHeight * 0.6) panel.scrollIntoView({ behavior: u.reducedMotion() ? 'auto' : 'smooth', block: 'center' });
-        }
       });
 
       select(JD.map.lastRef || '01', true);

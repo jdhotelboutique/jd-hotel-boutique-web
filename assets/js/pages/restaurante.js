@@ -12,11 +12,11 @@ window.JD.pages = window.JD.pages || {};
 
   function hero() {
     return '<section class="hero hero--page" aria-labelledby="rest-title">' +
-      '<div class="hero__media" data-parallax="0.2">' + u.img('hotel', 'restaurante', { priority: true, cover: true }) + '</div>' +
+      '<div class="hero__media">' + u.img('hotel', 'restaurante', { priority: true, cover: true }) + '</div>' +
       '<div class="container hero__content">' +
-        '<span class="eyebrow eyebrow--light" data-reveal style="--d:150ms">' + u.esc(t('rest.eyebrow')) + '</span>' +
-        '<h1 class="hero__title split-on-view" id="rest-title" data-split style="--split-delay:200ms">' + u.esc(t('rest.titulo')) + '</h1>' +
-        '<p class="hero__quote" data-reveal style="--d:700ms">' + u.esc(t('rest.cita')) + '</p>' +
+        '<span class="eyebrow eyebrow--light">' + u.esc(t('rest.eyebrow')) + '</span>' +
+        '<h1 class="hero__title" id="rest-title">' + u.esc(t('rest.titulo')) + '</h1>' +
+        '<p class="hero__quote">' + u.esc(t('rest.cita')) + '</p>' +
       '</div>' +
     '</section>';
   }
@@ -57,7 +57,9 @@ window.JD.pages = window.JD.pages || {};
       return '<button type="button" class="menu-tab" role="tab" id="tab-' + s.clave + '" aria-controls="panel-' + s.clave + '" aria-selected="' + (i === tab) + '" tabindex="' + (i === tab ? 0 : -1) + '">' + u.esc(t('rest.carta.secciones.' + s.clave)) + '</button>';
     }).join('');
     var panels = C.secciones.map(function (s, i) {
-      return '<div class="menu-panel" role="tabpanel" id="panel-' + s.clave + '" aria-labelledby="tab-' + s.clave + '"' + (i === tab ? '' : ' hidden') + '>' +
+      /* Sin JS se ven todas las secciones; con JS (.js) solo la activa */
+      return '<div class="menu-panel' + (i === tab ? ' is-active' : '') + '" role="tabpanel" id="panel-' + s.clave + '" aria-labelledby="tab-' + s.clave + '">' +
+        '<h3 class="menu-panel__title">' + u.esc(t('rest.carta.secciones.' + s.clave)) + '</h3>' +
         s.platos.map(function (p) {
           return '<article class="dish"><div class="dish__head"><h3>' + u.esc(p.nombre) + '</h3><span>' + u.esc(u.precio(p.precio)) + '</span></div><p>' + u.esc(JD.i18n.pick(p.descripcion)) + '</p></article>';
         }).join('') +
@@ -86,7 +88,7 @@ window.JD.pages = window.JD.pages || {};
     var tabs = u.$$('.menu-tab'), panels = u.$$('.menu-panel');
     tab = (i + tabs.length) % tabs.length;
     tabs.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === tab)); b.tabIndex = j === tab ? 0 : -1; });
-    panels.forEach(function (p, j) { p.hidden = j !== tab; });
+    panels.forEach(function (p, j) { p.classList.toggle('is-active', j === tab); });
     if (focus) tabs[tab].focus();
   }
 

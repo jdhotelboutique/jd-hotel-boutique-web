@@ -11,18 +11,18 @@ window.JD.pages = window.JD.pages || {};
   var floorsIO = null;
 
   function hero() {
-    return '<section class="hero" aria-labelledby="hero-title">' +
-      '<div class="hero__media" data-parallax="0.22">' + u.img('hotel', 'fachada', { priority: true, cover: true }) + '</div>' +
+    return '<section class="hero hero--home" aria-labelledby="hero-title">' +
+      '<div class="hero__media">' + u.img('hotel', 'fachada', { priority: true, cover: true }) + '</div>' +
       '<div class="container hero__content">' +
-        '<span class="eyebrow eyebrow--light" data-reveal style="--d:200ms">' + u.esc(t('inicio.hero.eyebrow')) + '</span>' +
-        '<h1 class="hero__title split-on-view" id="hero-title" data-split style="--split-delay:250ms">' + u.esc(t('inicio.hero.titulo')) + '</h1>' +
-        '<p class="hero__sub" data-reveal style="--d:1100ms">' + u.esc(t('inicio.hero.sub')) + '</p>' +
-        '<div class="hero__ctas" data-reveal style="--d:1250ms">' +
-          '<button type="button" class="btn btn--gold" data-booking>' + u.esc(t('inicio.hero.cta')) + '</button>' +
+        '<span class="eyebrow eyebrow--light">' + u.esc(t('inicio.hero.eyebrow')) + '</span>' +
+        '<h1 class="hero__title" id="hero-title">' + u.esc(t('inicio.hero.titulo')) + '</h1>' +
+        '<p class="hero__sub">' + u.esc(t('inicio.hero.sub')) + '</p>' +
+        '<div class="hero__ctas">' +
+          u.bookingLink('btn btn--gold', t('inicio.hero.cta')) +
           '<a class="btn btn--light" href="habitaciones.html">' + u.esc(t('inicio.hero.cta2')) + u.icon('arrow') + '</a>' +
         '</div>' +
       '</div>' +
-      '<span class="hero__scroll" aria-hidden="true">' + u.esc(t('comun.desliza')) + '</span>' +
+      '<span class="hero__scroll" aria-hidden="true" data-anim>' + u.esc(t('comun.desliza')) + '</span>' +
     '</section>';
   }
 
@@ -32,7 +32,7 @@ window.JD.pages = window.JD.pages || {};
       { n: JD.hotel.pisos.length, k: 'pisos' },
       { n: JD.habitaciones.length, k: 'destinos' }
     ].map(function (s, i) {
-      return '<div class="stat" data-reveal style="--d:' + (i * 120) + 'ms"><span class="stat__num" data-count="' + s.n + '">0</span><span class="stat__label">' + u.esc(t('inicio.intro.stats.' + s.k)) + '</span></div>';
+      return '<div class="stat" data-reveal style="--d:' + (i * 120) + 'ms"><span class="stat__num" data-count="' + s.n + '">' + s.n + '</span><span class="stat__label">' + u.esc(t('inicio.intro.stats.' + s.k)) + '</span></div>';
     }).join('');
     return '<section class="section" aria-labelledby="intro-title"><div class="container intro">' +
       '<div class="intro__grid">' +
@@ -107,7 +107,7 @@ window.JD.pages = window.JD.pages || {};
       '</div>' +
       '<div class="map-layout__map">' + JD.map.html() + '<p class="map-note">' + u.esc(t('inicio.mapa.nota')) + '</p></div>' +
       '<div class="map-layout__panel" data-reveal style="--d:200ms">' +
-        '<div class="map-panel" aria-live="polite"></div>' +
+        '<div class="map-panel" aria-live="polite" data-ref="' + JD.habitaciones[0].ref + '">' + JD.map.panel(JD.habitaciones[0]) + '</div>' +
         '<div class="map-legend">' +
           '<span><i class="is-hotel"></i>' + u.esc(t('inicio.mapa.hotel')) + '</span>' +
           '<span><i class="is-suite"></i>' + u.esc(t('tipos.suites')) + '</span>' +
@@ -118,15 +118,17 @@ window.JD.pages = window.JD.pages || {};
   }
 
   function restaurantFeature() {
-    return '<section class="feature" aria-labelledby="feature-title">' +
-      '<div class="feature__media" data-parallax="0.16">' + u.img('hotel', 'restaurante', { cover: true }) + '</div>' +
-      '<div class="container feature__inner">' +
+    /* La pared de la foto ya dice la frase: el texto va al lado, nunca encima. */
+    return '<section class="section section--deep feature" aria-labelledby="feature-title"><div class="container feature__grid">' +
+      '<div class="feature__media media media--frame" data-reveal="clip"><div class="feature__img" data-parallax="0.06">' +
+        u.img('hotel', 'restaurante', { sizes: '(min-width: 960px) 55vw, 100vw' }) + '</div></div>' +
+      '<div class="feature__inner">' +
         '<span class="eyebrow eyebrow--light" data-reveal>' + u.esc(t('inicio.restaurante.eyebrow')) + '</span>' +
-        '<h2 class="feature__quote split-on-view" id="feature-title" data-split>' + u.esc(t('inicio.restaurante.cita')) + '</h2>' +
-        '<p data-reveal style="--d:500ms">' + u.esc(t('inicio.restaurante.texto')) + '</p>' +
-        '<a class="btn btn--light" href="restaurante.html" data-reveal style="--d:650ms">' + u.esc(t('inicio.restaurante.cta')) + u.icon('arrow') + '</a>' +
+        '<h2 class="feature__quote" id="feature-title" data-reveal style="--d:60ms">' + u.esc(t('inicio.restaurante.cita')) + '</h2>' +
+        '<p data-reveal style="--d:100ms">' + u.esc(t('inicio.restaurante.texto')) + '</p>' +
+        '<div data-reveal style="--d:140ms"><a class="btn btn--light" href="restaurante.html">' + u.esc(t('inicio.restaurante.cta')) + u.icon('arrow') + '</a></div>' +
       '</div>' +
-    '</section>';
+    '</div></section>';
   }
 
   /* ---------- Interacciones ---------- */
@@ -168,25 +170,33 @@ window.JD.pages = window.JD.pages || {};
     track.addEventListener('scroll', update, { passive: true });
     update();
 
-    /* Arrastre con mouse */
-    var down = false, startX = 0, startLeft = 0, moved = false;
+    /* Arrastre con mouse: los listeners de window son globales y únicos (ver bindDragOnce) */
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse') return;
-      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+      drag = { track: track, startX: e.clientX, startLeft: track.scrollLeft, moved: false };
     });
+    track.addEventListener('click', function (e) { if (track.__moved) { e.preventDefault(); track.__moved = false; } }, true);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    bindDragOnce();
+  }
+
+  var drag = null, dragBound = false;
+  function bindDragOnce() {
+    if (dragBound) return;
+    dragBound = true;
     window.addEventListener('pointermove', function (e) {
-      if (!down) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
-      track.scrollLeft = startLeft - dx;
+      if (!drag) return;
+      var dx = e.clientX - drag.startX;
+      if (Math.abs(dx) > 5) { drag.moved = true; drag.track.classList.add('is-dragging'); }
+      drag.track.scrollLeft = drag.startLeft - dx;
     });
     window.addEventListener('pointerup', function () {
-      if (!down) return;
-      down = false;
-      setTimeout(function () { track.classList.remove('is-dragging'); }, 0);
+      if (!drag) return;
+      var tr = drag.track;
+      tr.__moved = drag.moved;
+      drag = null;
+      setTimeout(function () { tr.classList.remove('is-dragging'); }, 0);
     });
-    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
-    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
 
   JD.pages.inicio = {
@@ -195,8 +205,9 @@ window.JD.pages = window.JD.pages || {};
     },
     init: function (main) {
       initFloors(main);
-      initCarousel(main);
-      JD.map.init(main);
+      /* Carrusel y mapa leen medidas: se inicializan al acercarse, no al cargar */
+      u.onVisible(u.$('.carousel', main), function () { initCarousel(main); });
+      u.onVisible(u.$('.map-section', main), function () { JD.map.init(main); });
     }
   };
 })(window.JD);

@@ -109,14 +109,14 @@ window.JD = window.JD || {};
         var h = p.h;
         return '<button type="button" class="map__pin" data-ref="' + h.ref + '" data-tipo="' + h.tipo + '" style="--i:' + i + ';left:' + (p.x / N.width * 100).toFixed(3) + '%;top:' + (p.y / N.height * 100).toFixed(3) + '%"' +
           ' aria-label="' + u.esc(h.ref + ' ' + h.nombre + ', ' + JD.i18n.pick(h.lugar)) + '" aria-pressed="false">' +
-          '<span class="map__pin-label" aria-hidden="true"><b>' + h.ref + '</b>' + u.esc(h.nombre) + '</span></button>';
+          '<span class="map__pin-label" aria-hidden="true"><b>' + h.ref + '</b><span class="map__pin-name">' + u.esc(h.nombre) + '</span></span></button>';
       }).join('');
 
       var chips = JD.habitaciones.map(function (h) {
         return '<button type="button" data-ref="' + h.ref + '" aria-pressed="false"><b>' + h.ref + '</b>' + u.esc(h.nombre) + '</button>';
       }).join('');
 
-      return '<div class="map" data-reveal="fade">' + svg + pins + '</div>' +
+      return '<div class="map" data-reveal="fade" data-anim>' + svg + pins + '</div>' +
         '<div class="map-chips" role="group" aria-label="' + u.esc(t('inicio.mapa.destinos')) + '">' + chips + '</div>';
     },
 
@@ -133,6 +133,7 @@ window.JD = window.JD || {};
       function select(ref, force) {
         if (ref === active && !force) return;
         active = ref;
+        JD.map.lastRef = ref;
         var h = JD.habitaciones.find(function (x) { return x.ref === ref; });
         u.$$('.map__pin', map).forEach(function (p) {
           var on = p.getAttribute('data-ref') === ref;
@@ -141,8 +142,11 @@ window.JD = window.JD || {};
         });
         u.$$('.map__route', map).forEach(function (r) { r.classList.toggle('is-active', r.getAttribute('data-ref') === ref); });
         u.$$('.map-chips button', root).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-ref') === ref)); });
-        panel.innerHTML = panelHTML(h);
-        JD.map.lastRef = ref;
+        /* El panel ya viene pintado en el HTML: solo se repinta si cambia el destino */
+        if (panel.getAttribute('data-ref') !== ref) {
+          panel.innerHTML = panelHTML(h);
+          panel.setAttribute('data-ref', ref);
+        }
       }
 
       var chipsRow = u.$('.map-chips', root);

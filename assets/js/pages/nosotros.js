@@ -11,11 +11,11 @@ window.JD.pages = window.JD.pages || {};
 
   function hero() {
     return '<section class="hero hero--page" aria-labelledby="nos-title">' +
-      '<div class="hero__media" data-parallax="0.2">' + u.img('hotel', 'entrada', { priority: true, cover: true }) + '</div>' +
+      '<div class="hero__media">' + u.img('hotel', 'entrada', { priority: true, cover: true }) + '</div>' +
       '<div class="container hero__content">' +
-        '<span class="eyebrow eyebrow--light" data-reveal style="--d:150ms">' + u.esc(t('nos.eyebrow')) + '</span>' +
-        '<h1 class="hero__title split-on-view" id="nos-title" data-split style="--split-delay:200ms">' + u.esc(t('nos.titulo')) + '</h1>' +
-        '<p class="hero__quote" data-reveal style="--d:900ms">' + u.esc(t('inicio.hero.titulo')) + '</p>' +
+        '<span class="eyebrow eyebrow--light">' + u.esc(t('nos.eyebrow')) + '</span>' +
+        '<h1 class="hero__title" id="nos-title">' + u.esc(t('nos.titulo')) + '</h1>' +
+        '<p class="hero__quote">' + u.esc(t('inicio.hero.titulo')) + '</p>' +
       '</div>' +
     '</section>';
   }
@@ -41,7 +41,7 @@ window.JD.pages = window.JD.pages || {};
         '<h2 class="title-xl" id="concepto-title" data-reveal style="--d:100ms">' + u.esc(t('nos.concepto.titulo')) + '</h2>' +
         '<p class="lead" data-reveal style="--d:160ms">' + u.esc(t('nos.concepto.texto')) + '</p>' +
       '</div></div>' +
-      '<div class="marquee" aria-hidden="true"><div class="marquee__track">' + names + names + '</div></div>' +
+      '<div class="marquee" aria-hidden="true" data-anim><div class="marquee__track">' + names + names + '</div></div>' +
       '<div class="section" style="padding-top:clamp(3rem,6vw,5rem)"><div class="container">' +
         '<div class="section-head"><span class="eyebrow" data-reveal>' + u.esc(t('nos.valores.eyebrow')) + '</span>' +
         '<h2 class="title-lg" data-reveal style="--d:100ms">' + u.esc(t('nos.valores.titulo')) + '</h2></div>' +

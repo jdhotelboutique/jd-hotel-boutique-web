@@ -19,9 +19,9 @@ window.JD.pages = window.JD.pages || {};
     return '<section class="hero hero--page hero--plain" aria-labelledby="hab-title">' +
       '<div class="hero__media" aria-hidden="true"><svg viewBox="0 0 ' + N.width + ' ' + N.height + '"><path d="' + N.path + '" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>' +
       '<div class="container hero__content">' +
-        '<span class="eyebrow eyebrow--light" data-reveal style="--d:150ms">' + u.esc(t('hab.eyebrow')) + '</span>' +
-        '<h1 class="hero__title split-on-view" id="hab-title" data-split style="--split-delay:200ms">' + u.esc(t('hab.titulo')) + '</h1>' +
-        '<p class="hero__sub" data-reveal style="--d:900ms">' + u.esc(t('hab.texto')) + '</p>' +
+        '<span class="eyebrow eyebrow--light">' + u.esc(t('hab.eyebrow')) + '</span>' +
+        '<h1 class="hero__title" id="hab-title">' + u.esc(t('hab.titulo')) + '</h1>' +
+        '<p class="hero__sub">' + u.esc(t('hab.texto')) + '</p>' +
       '</div>' +
     '</section>';
   }
@@ -73,9 +73,15 @@ window.JD.pages = window.JD.pages || {};
     u.$$('.filter', main).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === tipo)); });
     u.$('.filters__count', main).firstChild.textContent = t('hab.resultados', { n: count(tipo) }) + ' · ';
     var cards = u.$$('.room-card', main);
-    var first = cards.map(function (c) { return c.hidden ? null : c.getBoundingClientRect(); });
-    cards.forEach(function (c) { c.hidden = tipo !== 'todas' && c.getAttribute('data-tipo') !== tipo; c.classList.remove('is-flipped'); });
-    if (!animate || u.reducedMotion() || !cards[0].animate) return;
+    animate = animate && !u.reducedMotion() && !!cards[0].animate;
+    /* Las posiciones solo se leen si se va a animar (evita un layout forzado al cargar) */
+    var first = animate ? cards.map(function (c) { return c.hidden ? null : c.getBoundingClientRect(); }) : [];
+    cards.forEach(function (c) {
+      var hide = tipo !== 'todas' && c.getAttribute('data-tipo') !== tipo;
+      if (c.hidden !== hide) c.hidden = hide;
+      c.classList.remove('is-flipped');
+    });
+    if (!animate) return;
     cards.forEach(function (c, i) {
       if (c.hidden) return;
       var f = first[i], l = c.getBoundingClientRect();

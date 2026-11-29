@@ -11,19 +11,23 @@ window.JD.pages = window.JD.pages || {};
   var floorsIO = null;
 
   function hero() {
-    return '<section class="hero hero--home" aria-labelledby="hero-title">' +
+    /* Solo la foto del hotel, a pantalla completa. El texto va en la bienvenida, justo debajo. */
+    return '<section class="hero hero--home" aria-label="' + u.esc(JD.hotel.nombre) + '">' +
       '<div class="hero__media">' + u.img('hotel', 'fachada', { priority: true, cover: true }) + '</div>' +
-      '<div class="container hero__content">' +
-        '<span class="eyebrow eyebrow--light">' + u.esc(t('inicio.hero.eyebrow')) + '</span>' +
-        '<h1 class="hero__title" id="hero-title">' + u.esc(t('inicio.hero.titulo')) + '</h1>' +
-        '<p class="hero__sub">' + u.esc(t('inicio.hero.sub')) + '</p>' +
-        '<div class="hero__ctas">' +
-          u.bookingLink('btn btn--gold', t('inicio.hero.cta')) +
-          '<a class="btn btn--light" href="habitaciones.html">' + u.esc(t('inicio.hero.cta2')) + u.icon('arrow') + '</a>' +
-        '</div>' +
-      '</div>' +
-      '<span class="hero__scroll" aria-hidden="true" data-anim>' + u.esc(t('comun.desliza')) + '</span>' +
+      '<a class="hero__scroll" href="#bienvenida" data-anim aria-label="' + u.esc(t('comun.desliza')) + '"><span aria-hidden="true">' + u.esc(t('comun.desliza')) + '</span></a>' +
     '</section>';
+  }
+
+  function welcome() {
+    return '<section class="section welcome" id="bienvenida" aria-labelledby="hero-title"><div class="container welcome__inner">' +
+      '<span class="eyebrow" data-reveal>' + u.esc(t('inicio.hero.eyebrow')) + '</span>' +
+      '<h1 class="welcome__title" id="hero-title" data-reveal style="--d:60ms">' + u.esc(t('inicio.hero.titulo')) + '</h1>' +
+      '<p class="lead" data-reveal style="--d:100ms">' + u.esc(t('inicio.hero.sub')) + '</p>' +
+      '<div class="welcome__ctas" data-reveal style="--d:140ms">' +
+        u.bookingLink('btn btn--gold', t('inicio.hero.cta')) +
+        '<a class="btn btn--ghost" href="habitaciones.html">' + u.esc(t('inicio.hero.cta2')) + u.icon('arrow') + '</a>' +
+      '</div>' +
+    '</div></section>';
   }
 
   function intro() {
@@ -202,7 +206,7 @@ window.JD.pages = window.JD.pages || {};
 
   JD.pages.inicio = {
     render: function () {
-      return hero() + intro() + floors() + roomsTeaser() + mapSection() + restaurantFeature() + JD.layout.ubicacion();
+      return hero() + welcome() + intro() + floors() + roomsTeaser() + mapSection() + restaurantFeature() + JD.layout.ubicacion();
     },
     init: function (main) {
       JD.roomCard.bind();

@@ -85,7 +85,12 @@ const inlineHead = `(function(d,w){var h=d.documentElement;h.className=h.classNa
   `var L=${JSON.stringify(LANGS)},l='es';try{var s=localStorage.getItem('jd-lang');if(L.indexOf(s)>-1)l=s;else{var n=navigator.languages||[navigator.language];` +
   `for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>-1){l=c;break}}}}catch(e){}` +
   `w.JD_LANG=l;var p=d.createElement('link');p.rel='preload';p.as='script';p.href='assets/js/i18n/'+l+'.js?v=${i18nV}';d.head.appendChild(p);` +
+  `try{var nav=performance.getEntriesByType('navigation')[0],re=nav&&nav.type==='reload';` +
+  `if((re||!sessionStorage.getItem('jd-intro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('is-intro');sessionStorage.setItem('jd-intro','1')}}catch(e){}` +
   `setTimeout(function(){if(!w.JD||!w.JD.booted)h.classList.remove('js')},4000)})(document,window);`;
+
+/* Logo que se dibuja al entrar: solo CSS (pathLength=1), no espera al JS. */
+const introLogo = `<div class="intro-logo" aria-hidden="true"><svg viewBox="${JD.logoPaths.monoViewBox}"><path pathLength="1" d="${JD.logoPaths.j}"/><path pathLength="1" d="${JD.logoPaths.d}"/></svg></div>`;
 
 function heroPreload(key) {
   if (!key) return '';
@@ -134,6 +139,7 @@ ${heroPreload(p.hero)}  <link rel="preload" as="font" type="font/woff2" href="as
   <script type="application/ld+json" id="jsonld">${JSON.stringify(JD.layout.jsonldData()).replace(/</g, '\\u003c')}</script>
 </head>
 <body data-page="${id}" data-html-lang="es">
+  ${introLogo}
   <a class="skip-link" href="#main">${escText(es.a11y.saltar)}</a>
   <header class="site-header is-over-hero" id="site-header">${JD.layout.headerHTML()}</header>
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>${JD.layout.mobileMenuHTML()}</div>

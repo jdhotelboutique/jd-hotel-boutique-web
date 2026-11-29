@@ -431,26 +431,35 @@ main > section:not(:first-child), .site-footer { content-visibility: auto; conta
 .hero__content > :nth-child(4) { animation-delay: 0.15s; }
 /* Arranca con opacidad parcial: el texto cuenta como pintado (LCP) desde el primer cuadro */
 @keyframes hero-in { from { opacity: 0.25; transform: translateY(12px); } }
-/* Inicio: el texto va abajo, dejando libre el letrero iluminado de la fachada */
-.hero--home .hero__title { font-size: clamp(2.45rem, 1.5rem + 3.4vw, 4.75rem); max-width: 15ch; }
-@media (max-width: 899px) {
-  .hero--home .hero__content { gap: 0.9rem; }
-  .hero--home .eyebrow { letter-spacing: 0.16em; font-size: 0.66rem; }
-  .hero--home .eyebrow::before { display: none; }
-  .hero--home .hero__sub { font-size: 0.98rem; }
-  .hero--home .hero__ctas { flex-wrap: nowrap; gap: 0.6rem; }
-  .hero--home .hero__ctas .btn { padding-inline: 1.1rem; white-space: nowrap; }
+/* Inicio: solo la foto del hotel a pantalla completa (sin texto encima) */
+.hero--home::before { background: linear-gradient(180deg, rgba(18, 16, 14, 0.55) 0%, rgba(18, 16, 14, 0) 22%, rgba(18, 16, 14, 0) 70%, rgba(18, 16, 14, 0.5) 100%); }
+.hero--home .hero__scroll { left: 50%; right: auto; bottom: 1.5rem; transform: translateX(-50%); writing-mode: horizontal-tb; padding: 0.5rem; }
+@media (max-width: 700px) { .hero--home .hero__scroll { display: grid; } }
+
+/* Bienvenida: el texto que antes iba sobre la foto */
+.welcome { text-align: center; padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.welcome + .section { padding-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.welcome__inner { display: grid; justify-items: center; gap: 1.4rem; max-width: 56rem; }
+.welcome__title { font-size: var(--fs-2xl); font-weight: 300; line-height: 1.02; max-width: 16ch; letter-spacing: -0.01em; }
+.welcome .lead { margin-inline: auto; }
+.welcome__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 0.5rem; }
+@media (max-width: 600px) {
+  .welcome .eyebrow { letter-spacing: 0.14em; font-size: 0.64rem; }
+  .welcome .eyebrow::before { display: none; }
+  .welcome__ctas { flex-wrap: nowrap; gap: 0.6rem; }
+  .welcome__ctas .btn { padding-inline: 1rem; white-space: nowrap; }
 }
-@media (max-width: 400px) {
-  .hero--home .hero__ctas .btn { padding-inline: 0.85rem; letter-spacing: 0.1em; font-size: 0.7rem; }
-}
-@media (min-width: 900px) {
-  .hero--home .hero__content { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: 'eyebrow .' 'title sub' 'title ctas'; column-gap: clamp(2rem, 5vw, 5rem); align-items: end; }
-  .hero--home .eyebrow { grid-area: eyebrow; }
-  .hero--home .hero__title { grid-area: title; }
-  .hero--home .hero__sub { grid-area: sub; }
-  .hero--home .hero__ctas { grid-area: ctas; }
-}
+@media (max-width: 400px) { .welcome__ctas .btn { padding-inline: 0.8rem; letter-spacing: 0.1em; font-size: 0.7rem; } }
+
+/* Logo que se dibuja al entrar (primera visita y al recargar). Solo CSS: no espera al JS. */
+.intro-logo { position: fixed; inset: 0; z-index: 300; display: none; place-items: center; background: var(--color-negro-carbon); color: var(--color-dorado); pointer-events: none; }
+.is-intro .intro-logo { display: grid; animation: intro-out 0.55s 1.3s var(--ease-in-out) forwards; }
+.intro-logo svg { width: min(34vw, 150px); overflow: visible; }
+.intro-logo path { fill: transparent; stroke: currentColor; stroke-width: 6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.95s var(--ease-in-out) forwards, intro-fill 0.35s 0.8s var(--ease-soft) forwards; }
+.intro-logo path + path { animation-delay: 0.12s, 0.92s; }
+@keyframes intro-fill { to { fill: currentColor; } }
+@keyframes intro-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+
 .hero__title { font-size: var(--fs-hero); font-weight: 300; line-height: 0.98; max-width: 14ch; letter-spacing: -0.015em; }
 .hero--page .hero__title { font-size: var(--fs-2xl); max-width: 18ch; }
 .hero__sub { font-size: var(--fs-md); max-width: 34rem; color: rgba(244, 239, 231, 0.82); }
@@ -1035,6 +1044,7 @@ html:not(.js) .filters, html:not(.js) .header-actions .lang, html:not(.js) .caro
   html { scroll-behavior: auto; }
   [data-reveal], [data-reveal='clip'], [data-reveal] img { opacity: 1 !important; transform: none !important; }
   [data-reveal='clip']::before { display: none; }
+  .intro-logo { display: none !important; }
   .hero__content > * { animation: none !important; }
   .hero__media img, .feature__img { animation: none !important; transform: none !important; }
   .marquee__track { animation: none; flex-wrap: wrap; width: auto; }

@@ -51,10 +51,28 @@ window.JD = window.JD || {};
       var src = data.fuentes[data.fuentes.length - 1][0];
       var alt = opts.alt != null ? opts.alt : JD.i18n.t('alt.' + data.alt);
       var sizes = opts.cover ? u.coverSizes(data) : (opts.sizes || '100vw');
-      return '<img src="' + src + '" srcset="' + srcset + '" sizes="' + sizes + '"' +
+      var img = '<img src="' + src + '" srcset="' + srcset + '" sizes="' + sizes + '"' +
         ' width="' + data.ancho + '" height="' + data.alto + '" alt="' + u.esc(alt) + '"' +
-        (opts.priority ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' +
+        (opts.priority ? ' fetchpriority="high"' : ' loading="lazy" fetchpriority="low"') + ' decoding="async"' +
         (opts.className ? ' class="' + opts.className + '"' : '') + '>';
+      /* A pantalla completa en celular vertical: recorte vertical mucho más liviano */
+      if (opts.cover && data.movil) {
+        return '<picture><source media="' + u.MOBILE_MQ + '" srcset="' + data.movil[0] + '" width="' + data.movil[1] + '" height="' + data.movil[2] + '">' + img + '</picture>';
+      }
+      return img;
+    },
+
+    MOBILE_MQ: '(max-aspect-ratio: 3/5)',
+
+    /* Ejecuta fn una sola vez cuando el elemento se acerca a la pantalla
+       (evita forzar el layout de secciones que content-visibility está saltando). */
+    onVisible: function (el, fn, margin) {
+      if (!el) return;
+      if (!('IntersectionObserver' in window)) { fn(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
+      }, { rootMargin: margin || '300px 0px' });
+      io.observe(el);
     },
 
     /* sizes para imágenes a pantalla completa con object-fit: cover:
@@ -75,6 +93,12 @@ window.JD = window.JD || {};
     },
 
     tel: function (t) { return 'tel:' + String(t).replace(/[^\d+]/g, ''); },
+
+    /* Botón "Reservar": enlace real a WhatsApp (funciona sin JS); con JS abre el panel de reserva. */
+    bookingLink: function (cls, label, ref) {
+      return '<a class="' + cls + '" href="' + u.whatsapp(JD.i18n.t('reserva.mensaje', { llegada: '', salida: '', huespedes: '', habitacion: ref || '' }).split('\n')[0]) + '"' +
+        ' data-booking' + (ref ? ' data-room="' + ref + '"' : '') + ' target="_blank" rel="noopener">' + u.esc(label) + '</a>';
+    },
 
     /* Íconos de interfaz (trazo fino, heredan currentColor). */
     icon: function (name) {

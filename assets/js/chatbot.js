@@ -67,7 +67,7 @@ window.JD = window.JD || {};
     var intents = ['habitaciones', 'precios', 'ubicacion', 'restaurante', 'horarios'];
     var top = null, topScore = 0;
     intents.forEach(function (i) {
-      var list = words(t('chat.palabras.' + i)).concat(words(JD.locales.es.chat.palabras[i]));
+      var list = words(t('chat.palabras.' + i)).concat(JD.locales.es ? words(JD.locales.es.chat.palabras[i]) : []);
       var s = hits(q, list);
       if (s > topScore) { topScore = s; top = i; }
     });
@@ -164,12 +164,15 @@ window.JD = window.JD || {};
 
   JD.chatbot = {
     init: function () {
+      if (JD.chatbot.ready) return;
       var root = document.createElement('div');
       root.id = 'chatbot';
       document.body.appendChild(root);
       render();
       bind();
+      JD.chatbot.ready = true;
     },
+    ready: false,
     /* Al cambiar de idioma se vuelve a pintar (la conversación queda en el idioma en que ocurrió). */
     render: render,
     answer: answer

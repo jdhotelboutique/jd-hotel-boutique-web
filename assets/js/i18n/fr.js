@@ -125,6 +125,8 @@ window.JD.locales.fr = {
     correo: 'E-mail',
     horario: 'Arrivée / Départ',
     comoLlegar: 'Itinéraire',
+    verMapa: 'Voir la carte',
+    mapaAviso: 'Carte interactive OpenStreetMap',
     mapaTitulo: 'Carte de l\'emplacement du JD Hotel Boutique à Pasto'
   },
   inicio: {

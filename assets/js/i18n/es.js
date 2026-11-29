@@ -125,6 +125,8 @@ window.JD.locales.es = {
     correo: 'Correo',
     horario: 'Check-in / Check-out',
     comoLlegar: 'Cómo llegar',
+    verMapa: 'Ver mapa',
+    mapaAviso: 'Mapa interactivo de OpenStreetMap',
     mapaTitulo: 'Mapa de la ubicación de JD Hotel Boutique en Pasto'
   },
   inicio: {

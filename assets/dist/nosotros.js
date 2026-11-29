@@ -118,7 +118,7 @@ window.JD.pages = window.JD.pages || {};
           '<button type="button" class="icon-btn" data-lb="next" aria-label="' + u.esc(t('a11y.siguiente')) + '">' + u.icon('arrow') + '</button>' +
           '<button type="button" class="icon-btn" data-close aria-label="' + u.esc(t('a11y.cerrar')) + '">' + u.icon('close') + '</button>' +
         '</span></div></div>';
-    if (!d.open) d.showModal();
+    u.showDialog(d);
   }
 
   JD.pages.nosotros = {

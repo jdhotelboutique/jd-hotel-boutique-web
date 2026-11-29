@@ -30,6 +30,7 @@ const CORE = [
   'assets/js/core/i18n.js',
   'assets/js/components/logo-paths.js',
   'assets/js/components/plaque.js',
+  'assets/js/components/room-card.js',
   'assets/js/core/layout.js',
   'assets/js/core/effects.js',
   'assets/js/chatbot.js',

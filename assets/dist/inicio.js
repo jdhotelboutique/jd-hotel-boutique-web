@@ -266,8 +266,9 @@ window.JD.pages = window.JD.pages || {};
     var items = DESTACADAS.map(function (ref) {
       var h = JD.habitaciones.find(function (x) { return x.ref === ref; });
       if (!h) return '';
-      return '<a class="carousel__item" href="habitaciones.html#hab-' + h.ref + '">' + JD.plaque.html(h) +
-        '<span class="carousel__caption">' + u.esc(JD.i18n.pick(h.lugar)) + '</span></a>';
+      /* Tocar la placa la gira y la levanta (como en Habitaciones); el reverso enlaza a la habitación */
+      return '<div class="carousel__item">' + JD.roomCard.html(h, { teaser: true, sizes: '(min-width: 720px) 270px, 52vw' }) +
+        '<span class="carousel__caption">' + u.esc(JD.i18n.pick(h.lugar)) + '</span></div>';
     }).join('');
     return '<section class="section" aria-labelledby="rooms-title"><div class="container">' +
       '<div class="section-head rooms-teaser__head">' +
@@ -392,6 +393,7 @@ window.JD.pages = window.JD.pages || {};
       return hero() + intro() + floors() + roomsTeaser() + mapSection() + restaurantFeature() + JD.layout.ubicacion();
     },
     init: function (main) {
+      JD.roomCard.bind();
       initFloors(main);
       /* Carrusel y mapa leen medidas: se inicializan al acercarse, no al cargar */
       u.onVisible(u.$('.carousel', main), function () { initCarousel(main); });

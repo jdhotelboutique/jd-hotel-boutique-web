@@ -153,7 +153,7 @@ window.JD = window.JD || {};
     var dlg = bookingDialog();
     u.$$('dialog[open]').forEach(function (d) { if (d !== dlg) d.close(); });
     if (ref) u.$('#bk-room', dlg).value = ref;
-    if (!dlg.open) dlg.showModal();
+    u.showDialog(dlg);
   }
 
   function onBookingSubmit(e) {
@@ -194,7 +194,7 @@ window.JD = window.JD || {};
     menu.inert = !open;
     tg.setAttribute('aria-expanded', open ? 'true' : 'false');
     tg.setAttribute('aria-label', t(open ? 'a11y.menuCerrar' : 'a11y.menuAbrir'));
-    document.documentElement.classList.toggle('is-locked', open);
+    u.lockScroll('menu', open);
     u.$('#site-header').classList.toggle('is-menu-open', open);
     if (open) u.$('#site-header').classList.remove('is-hidden');
   }

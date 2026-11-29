@@ -5,6 +5,8 @@ window.JD = window.JD || {};
   'use strict';
 
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  var locks = {};
+  var lockedY = 0;
 
   var u = {
     $: function (sel, root) { return (root || document).querySelector(sel); },
@@ -63,6 +65,37 @@ window.JD = window.JD || {};
     },
 
     MOBILE_MQ: '(max-aspect-ratio: 3/5)',
+
+    /* Bloqueo de scroll del fondo (menú móvil y diálogos). Fija el body y restaura la posición:
+       funciona también en iOS, donde overflow:hidden no basta. Varios bloqueos se acumulan por clave. */
+    lockScroll: function (key, on) {
+      var had = Object.keys(locks).length > 0;
+      if (on) locks[key] = true; else delete locks[key];
+      var has = Object.keys(locks).length > 0;
+      if (has === had) return;
+      var html = document.documentElement, body = document.body;
+      if (has) {
+        lockedY = window.scrollY;
+        body.style.top = -lockedY + 'px';
+        html.classList.add('is-scroll-locked');
+      } else {
+        html.style.scrollBehavior = 'auto';
+        html.classList.remove('is-scroll-locked');
+        body.style.top = '';
+        window.scrollTo(0, lockedY);
+        html.style.scrollBehavior = '';
+      }
+    },
+    isScrollLocked: function () { return Object.keys(locks).length > 0; },
+
+    /* Abre un <dialog> modal bloqueando el fondo; al cerrarse lo desbloquea. */
+    showDialog: function (d) {
+      if (!d.__lockBound) {
+        d.__lockBound = true;
+        d.addEventListener('close', function () { u.lockScroll('dialog-' + d.id, false); });
+      }
+      if (!d.open) { d.showModal(); u.lockScroll('dialog-' + d.id, true); }
+    },
 
     /* Ejecuta fn una sola vez cuando el elemento se acerca a la pantalla
        (evita forzar el layout de secciones que content-visibility está saltando). */

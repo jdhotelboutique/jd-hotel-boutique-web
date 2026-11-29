@@ -16,7 +16,7 @@ window.JD = window.JD || {};
   /* ---------- Header ---------- */
   function updateHeader() {
     var header = u.$('#site-header');
-    if (!header) return;
+    if (!header || u.isScrollLocked()) return;   /* fondo bloqueado: el scroll es artificial */
     var y = window.scrollY;
     var hero = u.$('.hero');
     var heroH = hero ? hero.offsetHeight : 0;

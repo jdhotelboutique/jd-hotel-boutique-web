@@ -4,6 +4,8 @@
  * Único lugar con rutas de imágenes. Para cambiar una foto:
  *   1) Copiar los archivos .webp a assets/img/...
  *   2) Actualizar aquí `fuentes` (ruta + ancho real en px), `ancho` y `alto`.
+ *   `movil` (opcional): recorte vertical para celulares en vertical [ruta, ancho, alto].
+ *   3) Correr  node tools/build.mjs
  * `alt` es una clave de i18n (alt.*). `demo: true` = foto de referencia (Unsplash).
  */
 window.JD = window.JD || {};
@@ -13,10 +15,10 @@ window.JD.imagenes = {
   og: 'assets/img/og-image.jpg',
 
   hotel: {
-    fachada:     { alt: 'fachada', ancho: 1535, alto: 1024, fuentes: [['assets/img/hotel/fachada-800.webp', 800], ['assets/img/hotel/fachada-1535.webp', 1535]] },
-    entrada:     { alt: 'entrada', ancho: 1086, alto: 1448, fuentes: [['assets/img/hotel/entrada-800.webp', 800], ['assets/img/hotel/entrada-1086.webp', 1086]] },
+    fachada:     { alt: 'fachada', ancho: 1535, alto: 1024, movil: ['assets/img/hotel/fachada-m.webp', 614, 1024], fuentes: [['assets/img/hotel/fachada-800.webp', 800], ['assets/img/hotel/fachada-1535.webp', 1535]] },
+    entrada:     { alt: 'entrada', ancho: 1086, alto: 1448, movil: ['assets/img/hotel/entrada-m.webp', 780, 1300], fuentes: [['assets/img/hotel/entrada-800.webp', 800], ['assets/img/hotel/entrada-1086.webp', 1086]] },
     recepcion:   { alt: 'recepcion', ancho: 1137, alto: 733, fuentes: [['assets/img/hotel/recepcion-800.webp', 800], ['assets/img/hotel/recepcion-1137.webp', 1137]] },
-    restaurante: { alt: 'restaurante', ancho: 1448, alto: 1086, fuentes: [['assets/img/hotel/restaurante-800.webp', 800], ['assets/img/hotel/restaurante-1448.webp', 1448]] }
+    restaurante: { alt: 'restaurante', ancho: 1448, alto: 1086, movil: ['assets/img/hotel/restaurante-m.webp', 652, 1086], fuentes: [['assets/img/hotel/restaurante-800.webp', 800], ['assets/img/hotel/restaurante-1448.webp', 1448]] }
   },
 
   /* Fotos de habitaciones: referencias genéricas (Unsplash) hasta tener las reales. */

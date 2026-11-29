@@ -1,64 +1,69 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JD Hotel Boutique</title>
-  <meta name="description" content="JD Hotel Boutique, Nariño.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JD Hotel Boutique · Un recorrido por Nariño | Pasto, Colombia</title>
+  <meta name="description" content="Hotel boutique en San Juan de Pasto con 16 habitaciones dedicadas a destinos de Nariño, restaurante con vista a la ciudad y hospitalidad del sur de Colombia.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4EFE7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="JD Hotel Boutique">
-  <meta property="og:title" content="JD Hotel Boutique">
-  <meta property="og:description" content="JD Hotel Boutique, Nariño.">
-  <meta property="og:image" content="assets/img/fachada.jpeg">
-  <!-- <meta property="og:url" content=""> pendiente: dominio definitivo -->
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="JD Hotel Boutique · Un recorrido por Nariño | Pasto, Colombia">
+  <meta property="og:description" content="Hotel boutique en San Juan de Pasto con 16 habitaciones dedicadas a destinos de Nariño, restaurante con vista a la ciudad y hospitalidad del sur de Colombia.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JD Hotel Boutique · Un recorrido por Nariño | Pasto, Colombia">
+  <meta name="twitter:description" content="Hotel boutique en San Juan de Pasto con 16 habitaciones dedicadas a destinos de Nariño, restaurante con vista a la ciudad y hospitalidad del sur de Colombia.">
 
-  <!-- Favicon -->
   <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
   <link rel="icon" href="assets/icons/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
-  <!-- Estilos -->
+  <script>try{if(!sessionStorage.getItem('jd-visited')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-preloading')}catch(e){}</script>
+
+  <link rel="preload" as="image" href="assets/img/hotel/fachada-1535.webp" imagesrcset="assets/img/hotel/fachada-800.webp 800w, assets/img/hotel/fachada-1535.webp 1535w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-300.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-variable.woff2" crossorigin>
+
   <link rel="stylesheet" href="assets/css/reset.css">
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 
-  <!-- Scripts -->
+  <!-- Datos (reemplazables) -->
+  <script src="assets/js/data/hotel.js" defer></script>
   <script src="assets/js/data/habitaciones.js" defer></script>
+  <script src="assets/js/data/restaurante.js" defer></script>
   <script src="assets/js/data/faq.js" defer></script>
+  <script src="assets/js/data/imagenes.js" defer></script>
+  <!-- Idiomas -->
+  <script src="assets/js/i18n/es.js" defer></script>
+  <script src="assets/js/i18n/en.js" defer></script>
+  <script src="assets/js/i18n/pt.js" defer></script>
+  <script src="assets/js/i18n/fr.js" defer></script>
+  <script src="assets/js/i18n/de.js" defer></script>
+  <!-- Núcleo y componentes -->
+  <script src="assets/js/core/utils.js" defer></script>
+  <script src="assets/js/core/i18n.js" defer></script>
+  <script src="assets/js/components/logo-paths.js" defer></script>
+  <script src="assets/js/components/plaque.js" defer></script>
+  <script src="assets/js/components/narino-shape.js" defer></script>
+  <script src="assets/js/components/map.js" defer></script>
+  <script src="assets/js/core/layout.js" defer></script>
+  <script src="assets/js/core/effects.js" defer></script>
   <script src="assets/js/chatbot.js" defer></script>
+  <script src="assets/js/pages/inicio.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </head>
-<body>
-  <header>
-    <a href="#inicio">
-      <img src="assets/img/logo.jpeg" alt="JD Hotel Boutique">
-    </a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#nosotros">Nosotros</a></li>
-        <li><a href="#habitaciones">Habitaciones</a></li>
-        <li><a href="#restaurante">Restaurante</a></li>
-        <li><a href="#galeria">Galería</a></li>
-        <li><a href="#ubicacion">Ubicación</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section id="inicio"></section>
-    <section id="nosotros"></section>
-    <section id="habitaciones"></section>
-    <section id="restaurante"></section>
-    <section id="galeria"></section>
-    <section id="ubicacion"></section>
-    <section id="contacto"></section>
-  </main>
-
-  <footer></footer>
+<body data-page="inicio">
+  <div class="preloader" id="preloader" role="status"></div>
+  <header class="site-header" id="site-header"></header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

@@ -112,7 +112,12 @@ window.JD = window.JD || {};
           '<span class="map__pin-label" aria-hidden="true"><b>' + h.ref + '</b>' + u.esc(h.nombre) + '</span></button>';
       }).join('');
 
-      return '<div class="map" data-reveal="fade">' + svg + pins + '</div>';
+      var chips = JD.habitaciones.map(function (h) {
+        return '<button type="button" data-ref="' + h.ref + '" aria-pressed="false"><b>' + h.ref + '</b>' + u.esc(h.nombre) + '</button>';
+      }).join('');
+
+      return '<div class="map" data-reveal="fade">' + svg + pins + '</div>' +
+        '<div class="map-chips" role="group" aria-label="' + u.esc(t('inicio.mapa.destinos')) + '">' + chips + '</div>';
     },
 
     panel: panelHTML,
@@ -135,8 +140,16 @@ window.JD = window.JD || {};
           p.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         u.$$('.map__route', map).forEach(function (r) { r.classList.toggle('is-active', r.getAttribute('data-ref') === ref); });
+        u.$$('.map-chips button', root).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-ref') === ref)); });
         panel.innerHTML = panelHTML(h);
+        JD.map.lastRef = ref;
       }
+
+      var chipsRow = u.$('.map-chips', root);
+      if (chipsRow) chipsRow.addEventListener('click', function (e) {
+        var c = e.target.closest('button[data-ref]');
+        if (c) select(c.getAttribute('data-ref'));
+      });
 
       map.addEventListener('pointerover', function (e) {
         var pin = e.target.closest('.map__pin');
@@ -157,8 +170,6 @@ window.JD = window.JD || {};
       });
 
       select(JD.map.lastRef || '01', true);
-      map.addEventListener('click', function () { JD.map.lastRef = active; });
-      map.addEventListener('pointerover', function () { JD.map.lastRef = active; });
     }
   };
 })(window.JD);

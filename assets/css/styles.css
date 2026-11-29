@@ -26,6 +26,7 @@ body {
   background: var(--bg);
   transition: background-color 0.4s var(--ease-soft), color 0.4s var(--ease-soft);
   overflow-x: hidden;
+  font-variant-numeric: lining-nums;
 }
 h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; }
 a { color: inherit; text-decoration: none; }
@@ -34,6 +35,7 @@ img { height: auto; }
 ::selection { background: var(--accent); color: var(--color-negro-carbon); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .is-locked { overflow: hidden; }
+[hidden] { display: none !important; }
 main:focus { outline: none; }
 
 /* 3. Utilidades ----------------------------------------------------------- */
@@ -275,6 +277,7 @@ main:focus { outline: none; }
 }
 .hero__scroll::after { content: ''; width: 1px; height: 4.5rem; background: linear-gradient(var(--color-dorado), transparent); animation: scrollcue 2.2s var(--ease-in-out) infinite; transform-origin: top; }
 @keyframes scrollcue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (max-width: 700px) { .hero__scroll { display: none; } }
 .hero--plain { background: var(--color-cafe-profundo); }
 .hero--plain .hero__media { inset: 0; opacity: 0.16; color: var(--color-dorado); display: grid; place-items: center end; }
 .hero--plain .hero__media svg { height: 120%; width: auto; margin-right: -6%; }
@@ -326,7 +329,7 @@ main:focus { outline: none; }
 .rooms-teaser__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; }
 .carousel { position: relative; }
 .carousel__track {
-  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 62vw, 270px); gap: clamp(1rem, 2vw, 1.75rem);
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 52vw, 270px); gap: clamp(1rem, 2vw, 1.75rem);
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   padding: 1rem var(--gutter) 2.5rem; margin-inline: calc(-1 * var(--gutter));
   scroll-padding-inline: var(--gutter); cursor: grab;
@@ -415,6 +418,22 @@ main:focus { outline: none; }
 .map__pin:hover .map__pin-label, .map__pin:focus-visible .map__pin-label, .map__pin.is-active .map__pin-label { opacity: 1; transform: translate(-50%, 0); }
 .map__pin:focus-visible { outline-offset: 0; }
 
+.map-chips { display: none; }
+@media (max-width: 999px) {
+  .map__pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+  .map__pin::before { width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--map-land), 0 0 0 3px var(--accent); }
+  .map__pin[data-tipo='suite']::before { width: 10px; height: 10px; }
+  .map__pin-label { font-size: 0.8rem; }
+  .map-chips {
+    display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 0.25rem var(--gutter) 0.75rem; margin: 1rem calc(-1 * var(--gutter)) 0;
+  }
+  .map-chips::-webkit-scrollbar { display: none; }
+  .map-chips button { flex: none; padding: 0.55rem 0.85rem; border: 1px solid var(--line-strong); font-size: 0.75rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .map-chips button b { color: var(--accent-ink); margin-right: 0.35rem; font-weight: 600; }
+  .map-chips button[aria-pressed='true'] { background: var(--color-cafe-oscuro); border-color: var(--color-cafe-oscuro); color: var(--color-dorado); }
+  .map-chips button[aria-pressed='true'] b { color: inherit; }
+  .map-panel { grid-template-columns: minmax(92px, 28%) 1fr; gap: 1.25rem; align-items: start; }
+}
 .map-panel { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
 .map-panel__plaque { perspective: 900px; }
 .map-panel__plaque .plaque { animation: plaque-in 0.7s var(--ease-out); }
@@ -431,6 +450,7 @@ main:focus { outline: none; }
 .map-legend i.is-hotel { background: transparent; border: 1.5px solid var(--accent); width: 14px; height: 14px; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } }
 .map-layout { grid-template-areas: 'head' 'map' 'panel'; }
+.map-layout > * { min-width: 0; }
 .map-layout__head { grid-area: head; }
 .map-layout__map { grid-area: map; }
 .map-layout__panel { grid-area: panel; align-self: start; }
@@ -536,9 +556,14 @@ dialog[open]::backdrop { animation: fade 0.4s var(--ease-soft); }
 .room-card[hidden] { display: none; }
 .room-card__inner { position: relative; aspect-ratio: 18 / 40; transform-style: preserve-3d; transition: transform 1s var(--ease-out); }
 .room-card.is-flipped .room-card__inner { transform: rotateY(180deg); }
-@media (hover: hover) { .room-card:hover .room-card__inner, .room-card:focus-within .room-card__inner { transform: rotateY(180deg); } }
+.room-card:has(.room-card__back :focus-visible) .room-card__inner { transform: rotateY(180deg); }
+@media (hover: hover) { .room-card:hover .room-card__inner { transform: rotateY(180deg); } }
 .room-card__face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .room-card__flip { position: absolute; inset: 0; z-index: 2; }
+.room-card__back { pointer-events: none; }
+.room-card.is-flipped .room-card__back, .room-card:has(.room-card__back :focus-visible) .room-card__back { pointer-events: auto; }
+.room-card.is-flipped .room-card__flip { pointer-events: none; }
+@media (hover: hover) { .room-card:hover .room-card__back { pointer-events: auto; } .room-card:hover .room-card__flip { pointer-events: none; } }
 .room-card__back {
   transform: rotateY(180deg); display: grid; grid-template-rows: 38% 1fr; background: var(--surface); color: var(--ink);
   border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden;
@@ -627,6 +652,7 @@ dialog[open]::backdrop { animation: fade 0.4s var(--ease-soft); }
 
 .cta-band { text-align: center; display: grid; justify-items: center; gap: 1.5rem; }
 .cta-band .title-lg { max-width: 18ch; }
+.cta-band .brand__mark { width: 3.5rem; color: var(--accent); }
 
 /* 16. Nosotros ------------------------------------------------------------ */
 .prose { display: grid; gap: 1.25rem; font-size: var(--fs-md); color: var(--ink-soft); max-width: 38rem; }
@@ -732,18 +758,26 @@ dialog[open]::backdrop { animation: fade 0.4s var(--ease-soft); }
 [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out); transition-delay: var(--d, 0ms); }
 [data-reveal='fade'] { transform: none; }
 [data-reveal='scale'] { transform: scale(0.94); }
-[data-reveal='clip'] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1.4s var(--ease-in-out); transition-delay: var(--d, 0ms); }
+/* "clip": una cortina del color de la sección se retira (solo transform; el elemento sigue siendo observable) */
+[data-reveal='clip'] { opacity: 1; transform: none; position: relative; overflow: hidden; }
+[data-reveal='clip']::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: var(--reveal-bg, var(--bg)); transform-origin: top;
+  transition: transform 1.4s var(--ease-in-out); transition-delay: var(--d, 0ms);
+}
+.section--alt { --reveal-bg: var(--bg-alt); }
 [data-reveal='clip'] img { transform: scale(1.2); transition: transform 1.8s var(--ease-out); transition-delay: var(--d, 0ms); }
 [data-reveal].is-in { opacity: 1; transform: none; }
-[data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }
+[data-reveal='clip'].is-in::before { transform: scaleY(0); }
 [data-reveal='clip'].is-in img { transform: none; }
 .no-anim [data-reveal], .no-anim [data-reveal] img, .no-anim .split .c > span { transition: none !important; }
-.no-js [data-reveal] { opacity: 1; transform: none; clip-path: none; }
+.no-js [data-reveal] { opacity: 1; transform: none; }
 
 /* 19. Movimiento reducido ------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  [data-reveal], [data-reveal='clip'], [data-reveal] img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  [data-reveal], [data-reveal='clip'], [data-reveal] img { opacity: 1 !important; transform: none !important; }
+  [data-reveal='clip']::before { display: none; }
   .split .c > span { transform: none !important; }
   .hero__media img, .feature__media img { animation: none !important; transform: none !important; }
   .marquee__track { animation: none; flex-wrap: wrap; width: auto; }

@@ -12,7 +12,7 @@ window.JD.pages = window.JD.pages || {};
 
   function hero() {
     return '<section class="hero" aria-labelledby="hero-title">' +
-      '<div class="hero__media" data-parallax="0.22">' + u.img('hotel', 'fachada', { priority: true, sizes: '100vw' }) + '</div>' +
+      '<div class="hero__media" data-parallax="0.22">' + u.img('hotel', 'fachada', { priority: true, cover: true }) + '</div>' +
       '<div class="container hero__content">' +
         '<span class="eyebrow eyebrow--light" data-reveal style="--d:200ms">' + u.esc(t('inicio.hero.eyebrow')) + '</span>' +
         '<h1 class="hero__title split-on-view" id="hero-title" data-split style="--split-delay:250ms">' + u.esc(t('inicio.hero.titulo')) + '</h1>' +
@@ -119,7 +119,7 @@ window.JD.pages = window.JD.pages || {};
 
   function restaurantFeature() {
     return '<section class="feature" aria-labelledby="feature-title">' +
-      '<div class="feature__media" data-parallax="0.16">' + u.img('hotel', 'restaurante', { sizes: '100vw' }) + '</div>' +
+      '<div class="feature__media" data-parallax="0.16">' + u.img('hotel', 'restaurante', { cover: true }) + '</div>' +
       '<div class="container feature__inner">' +
         '<span class="eyebrow eyebrow--light" data-reveal>' + u.esc(t('inicio.restaurante.eyebrow')) + '</span>' +
         '<h2 class="feature__quote split-on-view" id="feature-title" data-split>' + u.esc(t('inicio.restaurante.cita')) + '</h2>' +

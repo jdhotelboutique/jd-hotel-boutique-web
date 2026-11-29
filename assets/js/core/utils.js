@@ -50,10 +50,17 @@ window.JD = window.JD || {};
       var srcset = data.fuentes.map(function (f) { return f[0] + ' ' + f[1] + 'w'; }).join(', ');
       var src = data.fuentes[data.fuentes.length - 1][0];
       var alt = opts.alt != null ? opts.alt : JD.i18n.t('alt.' + data.alt);
-      return '<img src="' + src + '" srcset="' + srcset + '" sizes="' + (opts.sizes || '100vw') + '"' +
+      var sizes = opts.cover ? u.coverSizes(data) : (opts.sizes || '100vw');
+      return '<img src="' + src + '" srcset="' + srcset + '" sizes="' + sizes + '"' +
         ' width="' + data.ancho + '" height="' + data.alto + '" alt="' + u.esc(alt) + '"' +
         (opts.priority ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' +
         (opts.className ? ' class="' + opts.className + '"' : '') + '>';
+    },
+
+    /* sizes para imágenes a pantalla completa con object-fit: cover:
+       en pantallas más "altas" que la foto, el ancho necesario depende de la altura. */
+    coverSizes: function (data) {
+      return '(max-aspect-ratio: ' + data.ancho + '/' + data.alto + ') ' + Math.ceil(data.ancho / data.alto * 100) + 'vh, 100vw';
     },
 
     /* Placeholder elegante cuando falta una foto. */

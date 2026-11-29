@@ -27,27 +27,7 @@ window.JD.pages = window.JD.pages || {};
   }
 
   function cardHTML(h, i) {
-    var img = h.imagenes.lista[0];
-    return '<article class="room-card" id="hab-' + h.ref + '" data-tipo="' + h.tipo + '" data-reveal style="--d:' + ((i % 4) * 90) + 'ms">' +
-      '<div class="room-card__inner">' +
-        '<div class="room-card__face room-card__front">' + JD.plaque.html(h) +
-          '<button type="button" class="room-card__flip" aria-pressed="false" aria-label="' + u.esc(t('hab.girar', { nombre: h.nombre })) + '"></button>' +
-        '</div>' +
-        '<div class="room-card__face room-card__back">' +
-          '<div class="media">' + (img ? u.img('habitaciones', img, { sizes: '(min-width: 1100px) 22vw, (min-width: 720px) 30vw, 46vw', alt: t('comun.fotoReferencia') + ' · ' + h.nombre }) : u.placeholder(h.ref)) + '</div>' +
-          '<div class="room-card__body">' +
-            '<span class="room-card__eyebrow">' + u.esc(h.ref + ' · ' + t('tipos.' + h.tipo)) + '</span>' +
-            '<h3>' + u.esc(h.nombre) + '</h3>' +
-            '<p class="room-card__story">' + u.esc(JD.i18n.pick(h.historia)) + '</p>' +
-            '<div class="room-card__price"><small>' + u.esc(t('comun.desde')) + '</small><strong>' + u.esc(u.precio(h.precio.valor)) + '</strong><small>' + u.esc(t('comun.porNoche')) + ' · ' + u.esc(t('comun.tarifaDemo')) + '</small></div>' +
-            '<div class="room-card__actions">' +
-              '<button type="button" class="btn btn--ghost" data-room-open="' + h.ref + '">' + u.esc(t('comun.verDetalle')) + '</button>' +
-              '<button type="button" class="btn btn--gold" data-booking data-room="' + h.ref + '">' + u.esc(t('comun.reservar')) + '</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-    '</article>';
+    return JD.roomCard.html(h, { id: true, attrs: ' data-reveal style="--d:' + ((i % 4) * 90) + 'ms"' });
   }
 
   function count(tipo) {
@@ -79,7 +59,7 @@ window.JD.pages = window.JD.pages || {};
     cards.forEach(function (c) {
       var hide = tipo !== 'todas' && c.getAttribute('data-tipo') !== tipo;
       if (c.hidden !== hide) c.hidden = hide;
-      c.classList.remove('is-flipped');
+      JD.roomCard.setFlipped(c, false);
     });
     if (!animate) return;
     cards.forEach(function (c, i) {
@@ -138,7 +118,7 @@ window.JD.pages = window.JD.pages || {};
     }).join('');
     var amen = h.comodidades.lista.map(function (c) { return '<li>' + u.esc(t('comodidades.' + c)) + '</li>'; }).join('');
 
-    return '<button type="button" class="dialog-close" data-close aria-label="' + u.esc(t('a11y.cerrar')) + '">' + u.icon('close') + '</button>' +
+    return '<div class="room-modal__top"><button type="button" class="dialog-close" data-close aria-label="' + u.esc(t('a11y.cerrar')) + '">' + u.icon('close') + '</button></div>' +
       '<div class="room-modal__grid">' +
         '<div class="gallery" role="group" aria-label="' + u.esc(t('hab.galeria', { nombre: h.nombre })) + '">' +
           '<div class="gallery__stage">' + stage +
@@ -174,7 +154,7 @@ window.JD.pages = window.JD.pages || {};
     modalRef = ref;
     d.innerHTML = modalHTML(h);
     slide = 0;
-    if (!d.open) d.showModal();
+    u.showDialog(d);
     d.scrollTop = 0;
     history.replaceState(null, '', '#hab-' + ref);
   }
@@ -184,6 +164,7 @@ window.JD.pages = window.JD.pages || {};
 
     init: function (main, instant) {
       applyFilter(filtro, false);
+      JD.roomCard.bind();
       if (!main.__habBound) main.addEventListener('click', onClick);
       main.__habBound = true;
 
@@ -204,25 +185,8 @@ window.JD.pages = window.JD.pages || {};
     var f = e.target.closest('[data-filter]');
     if (f) { applyFilter(f.getAttribute('data-filter'), true); return; }
 
-    var flip = e.target.closest('.room-card__flip');
-    if (flip) {
-      var card = flip.closest('.room-card');
-      var on = !card.classList.contains('is-flipped');
-      card.classList.toggle('is-flipped', on);
-      flip.setAttribute('aria-pressed', String(on));
-      /* Con teclado (detail 0) el foco pasa al reverso */
-      if (on && e.detail === 0) { var first = u.$('[data-room-open]', card); if (first) first.focus(); }
-      return;
-    }
-
+    /* El giro de las tarjetas lo maneja JD.roomCard */
     var open = e.target.closest('[data-room-open]');
-    if (open) { openModal(open.getAttribute('data-room-open')); return; }
-
-    var back = e.target.closest('.room-card__back');
-    if (back && !e.target.closest('button, a')) {
-      var c = back.closest('.room-card');
-      c.classList.remove('is-flipped');
-      u.$('.room-card__flip', c).setAttribute('aria-pressed', 'false');
-    }
+    if (open) openModal(open.getAttribute('data-room-open'));
   }
 })(window.JD);

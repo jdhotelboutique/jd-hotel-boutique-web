@@ -15,7 +15,7 @@ window.JD.imagenes = {
   og: 'assets/img/og-image.jpg',
 
   hotel: {
-    fachada:     { alt: 'fachada', ancho: 1535, alto: 1024, movil: ['assets/img/hotel/fachada-m.webp', 614, 1024], fuentes: [['assets/img/hotel/fachada-800.webp', 800], ['assets/img/hotel/fachada-1535.webp', 1535]] },
+    fachada:     { alt: 'fachada', ancho: 1535, alto: 1024, movil: ['assets/img/hotel/fachada-m.webp', 614, 824], fuentes: [['assets/img/hotel/fachada-800.webp', 800], ['assets/img/hotel/fachada-1535.webp', 1535]] },
     entrada:     { alt: 'entrada', ancho: 1086, alto: 1448, movil: ['assets/img/hotel/entrada-m.webp', 780, 1300], fuentes: [['assets/img/hotel/entrada-800.webp', 800], ['assets/img/hotel/entrada-1086.webp', 1086]] },
     recepcion:   { alt: 'recepcion', ancho: 1137, alto: 733, fuentes: [['assets/img/hotel/recepcion-800.webp', 800], ['assets/img/hotel/recepcion-1137.webp', 1137]] },
     restaurante: { alt: 'restaurante', ancho: 1448, alto: 1086, movil: ['assets/img/hotel/restaurante-m.webp', 652, 1086], fuentes: [['assets/img/hotel/restaurante-800.webp', 800], ['assets/img/hotel/restaurante-1448.webp', 1448]] }
